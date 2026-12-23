@@ -7,6 +7,7 @@ export const rules = {
   fearDistance: 315,
   shelterChance: 0.26,
   handover: 1.05,
+  avoidPrevious: 3,
   protection: 30,
   warning: 5,
   cooldown: 10,

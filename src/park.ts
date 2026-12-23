@@ -242,3 +242,44 @@ export function park(c: CanvasRenderingContext2D) {
   path("M1029 13L1052 5L1075 13Q1077 44 1052 54Q1027 44 1029 13", "#10ba92");
   path("M1041 27l9 9 13 -15", "white", 6);
 }
+
+// A repeating canopy beyond the fence fills extra space on wide phones.
+export function canopy() {
+  const tile = document.createElement("canvas");
+  tile.width = tile.height = 512;
+  const c = tile.getContext("2d")!;
+  const { ball, oval } = paint(c);
+  let seed = 721;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  c.fillStyle = "#38681b";
+  c.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 120; i++) {
+    const cx = rand() * 512,
+      cy = rand() * 512;
+    for (let j = 0; j < 14; j++) {
+      const angle = j * 2.4,
+        dist = 50 - j * 3;
+      const x = cx + dist * Math.cos(angle),
+        y = cy + dist * Math.sin(angle);
+      for (const dx of [-512, 0, 512])
+        for (const dy of [-512, 0, 512]) {
+          if (x + dx < -44 || x + dx > 556 || y + dy < -44 || y + dy > 556)
+            continue;
+          oval(x + dx, y + dy + 6, 17, 28, "#19461c77", angle);
+          ball(
+            x + dx,
+            y + dy,
+            17,
+            28,
+            j > 9 ? "#beda39" : "#8bba20",
+            j > 9 ? "#47801c" : "#25591b",
+            angle,
+          );
+        }
+    }
+  }
+  document.querySelector("main")!.style.backgroundImage =
+    "linear-gradient(#22552050,#1b4a2566),url(" +
+    tile.toDataURL("image/webp") +
+    ")";
+}

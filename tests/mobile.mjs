@@ -38,6 +38,19 @@ try {
   await touch("touchEnd", []);
   await page.waitForTimeout(100);
   assert.equal(await page.locator("#stick div").getAttribute("style"), null);
+  await page.waitForFunction(() => !!document.fullscreenElement, null, {
+    timeout: 3000,
+  });
+  await page.tap("#full");
+  await page.waitForFunction(() => !document.fullscreenElement, null, {
+    timeout: 3000,
+  });
+  await page.tap("#full");
+  await page.waitForFunction(() => !!document.fullscreenElement, null, {
+    timeout: 3000,
+  });
+  const size = await page.locator("canvas").boundingBox();
+  assert.ok(Math.abs(size.width / size.height - 16 / 9) < 0.01);
   await page.tap("#pause");
   await page.waitForSelector("#resume", { timeout: 2000 });
   await page.waitForTimeout(300);
@@ -56,7 +69,9 @@ try {
   await page.waitForTimeout(200);
   await page.screenshot({ path: "tests/small.png" });
   assert.equal(errors.length, 0);
-  console.log("Mobile layout, pointer capture, pause, restart, rotation OK");
+  console.log(
+    "Mobile layout, fullscreen, pointer capture, pause, restart, rotation OK",
+  );
 } finally {
   await browser.close();
 }

@@ -8,6 +8,8 @@ export class Round {
   list = children();
   tag = this.list[1 + Math.floor(Math.random() * 5)];
   grace = 0;
+  previous?: Child;
+  avoidTime = 0;
   freeze?: Freeze;
   paused = false;
   stop() {
@@ -15,6 +17,8 @@ export class Round {
       this.freeze = new Freeze(this.list);
   }
   transfer(next: Child) {
+    this.previous = this.tag;
+    this.avoidTime = rules.avoidPrevious;
     this.tag = next;
     this.grace = rules.handover;
     next.safe = 0;
@@ -36,13 +40,20 @@ export class Round {
       }
       return;
     }
+    this.avoidTime = Math.max(0, this.avoidTime - dt);
     this.grace = Math.max(0, this.grace - dt);
     for (const p of this.list) {
       if (!p.id) {
         p.vx = input.x * rules.playerSpeed;
         p.vy = input.y * rules.playerSpeed;
       } else {
-        const goal = think(p, this.tag, this.list, dt);
+        const goal = think(
+          p,
+          this.tag,
+          this.list,
+          dt,
+          this.avoidTime ? this.previous : undefined,
+        );
         const speed = p === this.tag ? rules.chaserSpeed : rules.runnerSpeed;
         const factor = speed / Math.max(10, distance(goal, p));
         const blend = Math.min(1, dt * 13);

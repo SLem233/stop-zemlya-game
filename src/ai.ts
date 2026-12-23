@@ -41,13 +41,19 @@ function escape(p: Child, tag: Child, list: Child[]) {
   }
   return goal;
 }
-export function think(p: Child, tag: Child, list: Child[], dt: number) {
+export function think(
+  p: Child,
+  tag: Child,
+  list: Child[],
+  dt: number,
+  previous?: Child,
+) {
   p.decision -= dt;
   if (p === tag) {
     const targets = list
       .filter((o) => o !== tag && !o.safe)
       .sort((a, b) => distance(a, p) - distance(b, p));
-    const prey = targets[0];
+    const prey = targets.find((o) => o !== previous) ?? targets[0];
     if (!prey) return p;
     const aim = { x: prey.x + prey.vx * 0.14, y: prey.y + prey.vy * 0.14 };
     p.goal = free(aim.x, aim.y) ? aim : prey;

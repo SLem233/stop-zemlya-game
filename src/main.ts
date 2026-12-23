@@ -1,12 +1,12 @@
+import { fullscreen } from "./fullscreen";
 import Phaser from "phaser";
 import "./style.css";
-import { park } from "./park";
+import { park, canopy } from "./park";
 import { kid } from "./kid";
 import { Round } from "./game";
 import { Controls, el } from "./controls";
 import { rules } from "./config";
 class Playground extends Phaser.Scene {
-  aspectCorrection = 1;
   round = new Round();
   control!: Controls;
   views: Phaser.GameObjects.Container[] = [];
@@ -19,12 +19,8 @@ class Playground extends Phaser.Scene {
     this.control.release();
   }
   create() {
-    const resize = () => {
-      const box = el("game").getBoundingClientRect();
-      this.aspectCorrection = ((1280 / 720) * box.height) / box.width;
-    };
-    resize();
-    new ResizeObserver(resize).observe(el("game"));
+    fullscreen();
+    canopy();
     const texture = (
       name: string,
       w: number,
@@ -117,7 +113,7 @@ class Playground extends Phaser.Scene {
         nearTop ? (p.x > 1100 ? -77 : 77) : 0,
         nearTop ? 94 : 0,
       );
-      sprite.setScale(0.5 * this.aspectCorrection, 0.5);
+
       if (tag || me) {
         ring
           .lineStyle(14, color, 0.3)

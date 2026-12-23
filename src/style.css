@@ -20,11 +20,21 @@ body {
 }
 main {
   width: 100%;
-  height: min(100dvh, 70vw);
+  height: 100dvh;
+  background: radial-gradient(ellipse at center, #98c641, #538e26 75%, #356720);
   position: relative;
   container-type: size;
 }
-#game,
+#game {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, 177.77778dvh);
+  aspect-ratio: 16/9;
+  height: min(100dvh, 56.25vw);
+  box-shadow: 0 0 6vmin #315816aa;
+}
+
 canvas {
   width: 100% !important;
   height: 100% !important;
@@ -47,7 +57,8 @@ button,
 button:active {
   transform: translateY(0.6cqh) scale(0.96);
 }
-#pause {
+#pause,
+#full {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,4 +199,21 @@ article button {
     background: #143465;
     font-size: 8vw;
   }
+}
+
+#full {
+  left: calc(max(1.6%, env(safe-area-inset-left)) + 13cqh);
+}
+#full svg {
+  width: 53%;
+}
+#full[hidden],
+#full[aria-pressed="true"] path:first-child,
+#full:not([aria-pressed="true"]) path:last-child {
+  display: none;
+}
+main {
+  background-size:
+    auto,
+    70cqh 70cqh;
 }
