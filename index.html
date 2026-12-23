@@ -32,9 +32,22 @@
         <div></div>
       </div>
       <output></output>
+      <div id="full-hint" role="status" hidden>
+        Для полного экрана нажми ⛶ рядом с паузой
+      </div>
       <section hidden>
         <article>
-          Пауза<button id="resume">Продолжить</button
+          <span id="pause-title">Пауза</span>
+          <div id="full-help" hidden>
+            <h2>Браузер не открыл полный экран</h2>
+            <p>
+              Скопируйте ссылку и откройте её в отдельной вкладке Яндекс
+              Браузера или Chrome. Нажмите ⛶ рядом с паузой.
+            </p>
+            <input id="game-link" readonly hidden aria-label="Ссылка на игру" />
+            <button id="copy-link">Скопировать ссылку</button>
+          </div>
+          <button id="resume">Продолжить</button
           ><button id="restart">Начать заново</button>
         </article>
       </section>

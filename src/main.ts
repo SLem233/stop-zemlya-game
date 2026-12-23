@@ -12,14 +12,21 @@ class Playground extends Phaser.Scene {
   views: Phaser.GameObjects.Container[] = [];
   menu = document.querySelector("section")!;
   message = document.querySelector("output")!;
-  setPaused(value: boolean) {
+  setPaused(value: boolean, help = false) {
+    el("full-help").hidden = !help;
+    el("pause-title").hidden = help;
+    el("restart").hidden = help;
+    if (help) {
+      el("copy-link").textContent = "Скопировать ссылку";
+      el("game-link").hidden = true;
+    }
     this.round.paused = value;
     this.menu.hidden = !value;
     this.control.keys.clear();
     this.control.release();
   }
   create() {
-    fullscreen();
+    fullscreen(() => this.setPaused(true, true));
     canopy();
     const texture = (
       name: string,
@@ -67,9 +74,11 @@ class Playground extends Phaser.Scene {
       },
     );
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) this.setPaused(true);
+      if (document.hidden && !this.round.paused) this.setPaused(true);
     });
-    window.addEventListener("blur", () => this.setPaused(true));
+    window.addEventListener("blur", () => {
+      if (!this.round.paused) this.setPaused(true);
+    });
     matchMedia("(orientation:portrait)").addEventListener("change", (e) => {
       if (e.matches) this.setPaused(true);
     });
