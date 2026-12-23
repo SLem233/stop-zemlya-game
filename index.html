@@ -1,8 +1,31 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Стоп, земля!</title></head>
-<body><main><div id="game"></div>
-<button id="pause" aria-label="Пауза"><i></i><i></i></button>
-<button id="stop">СТОП,<br>ЗЕМЛЯ!</button>
-<div id="stick" aria-label="Джойстик"><b></b><b></b><b></b><b></b><div></div></div>
-<output></output>
-<section hidden><article>Пауза<button id="resume">Продолжить</button><button id="restart">Начать заново</button></article></section>
-</main><aside>Поверни телефон<br>горизонтально</aside><script type="module" src="/src/main.ts"></script></body></html>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <title>Стоп, земля!</title>
+  </head>
+  <body>
+    <main>
+      <div id="game"></div>
+      <button id="pause" aria-label="Пауза"><i></i><i></i></button>
+      <button id="stop">СТОП,<br />ЗЕМЛЯ!</button>
+      <div id="stick" aria-label="Джойстик">
+        <b></b><b></b><b></b><b></b>
+        <div></div>
+      </div>
+      <output></output>
+      <section hidden>
+        <article>
+          Пауза<button id="resume">Продолжить</button
+          ><button id="restart">Начать заново</button>
+        </article>
+      </section>
+    </main>
+    <aside>Поверни телефон<br />горизонтально</aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
