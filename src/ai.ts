@@ -64,6 +64,7 @@ export function think(p: Child, tag: Child, list: Child[], dt: number) {
       p.seeking = true;
     p.goal = p.seeking ? house : escape(p, tag, list);
     if (p.inHouse) p.goal = { x: 865, y: 325 };
+    if (p.goal === p) p.goal = { x: 640, y: 360 };
   }
   return waypoint(p, p.goal);
 }

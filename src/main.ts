@@ -6,6 +6,7 @@ import { Round } from "./game";
 import { Controls, el } from "./controls";
 import { rules } from "./config";
 class Playground extends Phaser.Scene {
+  aspectCorrection = 1;
   round = new Round();
   control!: Controls;
   views: Phaser.GameObjects.Container[] = [];
@@ -18,6 +19,12 @@ class Playground extends Phaser.Scene {
     this.control.release();
   }
   create() {
+    const resize = () => {
+      const box = el("game").getBoundingClientRect();
+      this.aspectCorrection = ((1280 / 720) * box.height) / box.width;
+    };
+    resize();
+    new ResizeObserver(resize).observe(el("game"));
     const texture = (
       name: string,
       w: number,
@@ -104,6 +111,13 @@ class Playground extends Phaser.Scene {
       const color = tag ? 0xff2a12 : 0x0084ff;
       ring.clear();
       marker.clear();
+      // Keep the role visible when heads touch the top edge.
+      const nearTop = p.y < 165;
+      marker.setPosition(
+        nearTop ? (p.x > 1100 ? -77 : 77) : 0,
+        nearTop ? 94 : 0,
+      );
+      sprite.setScale(0.5 * this.aspectCorrection, 0.5);
       if (tag || me) {
         ring
           .lineStyle(14, color, 0.3)
@@ -141,7 +155,10 @@ class Playground extends Phaser.Scene {
           .fillCircle(0, -66, 77)
           .strokeCircle(0, -66, 77);
       count
-        .setPosition(me ? 62 : 0, -148)
+        .setPosition(
+          nearTop ? (p.x > 1100 ? 60 : -60) : me ? 62 : 0,
+          nearTop ? -80 : -148,
+        )
         .setText(p.safe ? String(Math.ceil(p.safe)) : "")
         .setAlpha(blink ? 0.55 : 1);
     }
@@ -160,6 +177,11 @@ class Playground extends Phaser.Scene {
           : player.cooldown
             ? "Защитка через " + Math.ceil(player.cooldown) + " с"
             : "";
+    this.message.style.top = r.list.some(
+      (p) => (!p.id || p === r.tag) && Math.abs(p.x - 640) < 185 && p.y < 230,
+    )
+      ? "88%"
+      : "3%";
     if (this.message.textContent !== text) this.message.textContent = text;
     el("stop").classList.toggle("ready", !r.tag.id && !f);
     el("stop").setAttribute("aria-disabled", String(!!r.tag.id || !!f));

@@ -18,7 +18,7 @@ export function park(c: CanvasRenderingContext2D) {
       y,
       random() * 13,
       random() * 5,
-      random() < 0.5 ? "#ffff9530" : "#45831512",
+      random() < 0.5 ? "#ffff9517" : "#4583150f",
     );
   }
   for (let i = 0; i < 1700; i++) {
@@ -29,7 +29,7 @@ export function park(c: CanvasRenderingContext2D) {
     c.scale(0.4 + random(), 0.5 + random());
     path(
       "M-5 0L-9 -6L-3 -3L-2 -9L1 -3L7 -7L4 0Z",
-      random() < 0.6 ? "#56972a40" : "#f3ff8566",
+      random() < 0.6 ? "#56972a2e" : "#f3ff8533",
     );
     c.restore();
   }

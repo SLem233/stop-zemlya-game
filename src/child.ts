@@ -2,6 +2,7 @@ export class Child {
   id: number;
   x: number;
   y: number;
+  usedShelter = false;
   safe = 0;
   cooldown = 0;
   inHouse = false;

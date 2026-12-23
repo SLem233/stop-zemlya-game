@@ -91,3 +91,29 @@ test("five minutes of play stay inside the park", () => {
   }
   assert.ok(changes > 0);
 });
+test("analog input, release, AI leaving shelter", () => {
+  const r = new Round(),
+    [me] = r.list;
+  const bot = r.list.find((p) => p.id && p !== r.tag);
+  Object.assign(bot, house);
+  shelter(bot, false, 0);
+  r.tick(0.01, { x: 0.5, y: 0 });
+  assert.equal(me.x, 655 + rules.playerSpeed * 0.005);
+  const x = me.x;
+  r.tick(0.01, idle);
+  assert.equal(me.x, x);
+  for (let i = 0; i < 600 && bot.inHouse; i++) r.tick(1 / 60, idle);
+  assert.ok(!bot.inHouse);
+});
+test("pause preserves shelter and freeze time", () => {
+  const r = new Round(),
+    [me, b] = r.list;
+  Object.assign(b, house);
+  shelter(b, false, 0);
+  r.transfer(me);
+  r.stop();
+  r.paused = true;
+  r.tick(60, idle);
+  assert.equal(b.safe, 30);
+  assert.equal(r.freeze.elapsed, 0);
+});

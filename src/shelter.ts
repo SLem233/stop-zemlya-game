@@ -5,11 +5,13 @@ export function shelter(p: Child, tagger: boolean, dt: number) {
   const now = inside(p);
   p.cooldown = Math.max(0, p.cooldown - dt);
   if (!now && p.inHouse) {
-    if (!tagger) p.cooldown = rules.cooldown;
+    if (p.usedShelter) p.cooldown = rules.cooldown;
+    p.usedShelter = false;
     p.safe = 0;
     p.stay = 0;
   }
   if (now && !p.inHouse && !tagger && !p.cooldown) {
+    p.usedShelter = true;
     p.safe = rules.protection;
     p.stay = 2 + Math.random() * 5;
   } else if (now) {
